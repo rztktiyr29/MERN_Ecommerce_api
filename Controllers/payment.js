@@ -30,13 +30,14 @@ export const checkout = async (req, res) => {
       mode: "payment",
       success_url: `${req.headers.origin}/success/{CHECKOUT_SESSION_ID}`,
       cancel_url: `${req.headers.origin}/cancel`,
+      
       metadata: {
         orderId,
         userId,
         userShipping: JSON.stringify(userShipping),
       },
     });
-
+    console.log(req.headers.origin)
     await Payment.create({
       orderId,
       paymentId: session.id,
